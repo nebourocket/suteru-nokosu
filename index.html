@@ -21,7 +21,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"AI判定はどうやって決まりますか？","acceptedAnswer":{"@type":"Answer","text":"最後に使ってからの期間、使用頻度、思い入れ、買い直しのしやすさ、重複、占める体積、状態、メモに含まれる「いつか使う」などの言い訳ワードを重み付けしてスコア化します。生活スタイル診断で重みがあなた仕様に変わり、あなたの捨てる・残す判断が増えるとブラウザ内の機械学習モデルがあなたの基準を学習します。判定理由の内訳も表示されます。"}},
 {"@type":"Question","name":"写真や持ち物のデータは送信されますか？","acceptedAnswer":{"@type":"Answer","text":"送信されません。写真の解析（明るさ・色・輪郭の多さから見る散らかり指数）も判定も、すべてあなたのブラウザの中で行われます。データはlocalStorageにだけ保存され、アカウントも解析タグもありません。"}},
-{"@type":"Question","name":"無料でどこまで使えますか？","acceptedAnswer":{"@type":"Answer","text":"無料版は持ち物50件まで、AI判定・スワイプ判定・診断・ダッシュボード・シミュレーションが使えます。Pro版（買い切り1,200円予定）で無制限登録、CSV出力、印刷レポート、暗号化バックアップ、重みの手動調整、シナリオ比較が使えるようになります。"}},
+{"@type":"Question","name":"無料でどこまで使えますか？","acceptedAnswer":{"@type":"Answer","text":"無料版は持ち物50件まで、AI判定・スワイプ判定・診断・ダッシュボード・シミュレーションが使えます。Pro版（買い切り1,200円）で無制限登録、CSV出力、印刷レポート、暗号化バックアップ、重みの手動調整、シナリオ比較が使えるようになります。"}},
 {"@type":"Question","name":"売れるかどうかの目安も分かりますか？","acceptedAnswer":{"@type":"Answer","text":"購入価格・経過年数・状態・カテゴリの売れやすさから中古相場の目安を推定し、売る・譲る・リサイクル・処分のどれが向いているかも提案します。金額はあくまで目安です。"}}]}
 </script>
 <style>
@@ -43,8 +43,8 @@ label{display:block;font-size:13px;color:var(--mut);margin:8px 0 2px}
 input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff;color:var(--ink)}
 input[type=range]{padding:0}input[type=checkbox]{width:auto}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:0 12px}
-button.act{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;font-size:15px;margin:10px 8px 0 0}
-button.vio{background:var(--vio)}button.orange{background:var(--acc2)}
+button.act,a.act{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;font-size:15px;margin:10px 8px 0 0}
+button.vio,a.vio{background:var(--vio)}button.orange,a.orange{background:var(--acc2)}
 button.sub{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer;margin:10px 8px 0 0}
 button.danger{background:#fff;color:var(--bad);border:1px solid #f0c9c9;border-radius:8px;padding:6px 10px;cursor:pointer}
 button.small{padding:5px 10px;font-size:13px;margin:4px 4px 0 0}
@@ -89,7 +89,7 @@ footer{padding:24px 16px 42px;color:var(--mut);font-size:13px}a{color:var(--acc)
 <h3>持ち物カルテとの違い</h3>
 <p><a href="https://nebourocket.is-a.dev/mochimono-karte/">持ち物カルテ</a>は「1回あたりコスト・引っ越し箱詰め・防災備蓄」の管理アプリです。こちらは「捨てるか残すかの判断そのもの」をAIと一緒に進めるアプリで、ミニマリスト度スコア、捨てた後の空間のシミュレーション、習慣トラッキングまでを扱います。</p>
 <h2>よくある質問</h2>
-<h3>無料で使えますか？</h3><p>無料で使えます。登録も不要です。無料版は持ち物50件までで、AI判定・スワイプ判定・診断・ダッシュボード・シミュレーションが使えます。Pro版（買い切り1,200円予定・準備中）で無制限登録、CSV出力、印刷レポート、暗号化バックアップ、判定の重みの手動調整、シナリオ比較が使えるようになります。</p>
+<h3>無料で使えますか？</h3><p>無料で使えます。登録も不要です。無料版は持ち物50件までで、AI判定・スワイプ判定・診断・ダッシュボード・シミュレーションが使えます。Pro版（買い切り1,200円）で無制限登録、CSV出力、印刷レポート、暗号化バックアップ、判定の重みの手動調整、シナリオ比較が使えるようになります。</p>
 <h3>データはどこに保存されますか？</h3><p>すべてあなたのブラウザ内（localStorage）にだけ保存されます。サーバー送信・アカウント・解析タグはありません。JSONで書き出してバックアップできます。</p>
 <h3>AIの判定は絶対ですか？</h3><p>いいえ。スコアは判断材料の整理です。思い入れのあるものは、スコアが高くても残してかまいません。最終判断はあなたがします。</p>
 <h3>ほかの無料ツール</h3>
@@ -774,7 +774,7 @@ function viewData(v){
   }
   v.appendChild(c);
 
-  const c2=el("section","card");c2.appendChild(el("h2",null,"Pro版（買い切り1,200円予定・準備中）"));
+  const c2=el("section","card");c2.appendChild(el("h2",null,"Pro版（買い切り1,200円）"));
   if(pro)c2.appendChild(el("p",null,"Pro版が有効です。ありがとうございます。"));
   else{
     const ul=el("ul");
@@ -782,7 +782,8 @@ function viewData(v){
      "判定の重みの手動調整（スライダー）","学習した重みの内訳表示","シナリオ保存・比較","90日プラン"]
       .forEach(t=>ul.appendChild(el("li",null,t)));
     c2.appendChild(ul);
-    c2.appendChild(el("p","mut","決済の準備中です。販売開始までは無料版のままお使いください。ライセンスキーをお持ちの方は下から有効化できます。"));
+    const buy=el("a","act orange","Pro版を購入する（買い切り1,200円）");buy.href="https://buy.stripe.com/eVq7sE6OQac7bte9jOaR205";buy.target="_blank";buy.rel="noopener";buy.style.display="inline-block";buy.style.textDecoration="none";c2.appendChild(buy);
+    c2.appendChild(el("p","mut","購入後、ライセンスキーを手動で発行してメールでお送りします（通常1〜2日以内）。届いたライセンスキーを下から入力するとPro版が有効になります。"));
   }
   const keyIn=field(c2,"ライセンスキー",textIn(""));
   const act2=el("button","act vio","Pro版を有効化");
