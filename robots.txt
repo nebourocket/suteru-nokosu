@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nebourocket.is-a.dev/suteru-nokosu/sitemap.xml

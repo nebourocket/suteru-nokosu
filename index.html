@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>捨てるか残すかAI｜持ち物をAI判定してミニマリスト度が見える無料Webアプリ</title>
+<meta name="description" content="持ち物を登録すると、使っていない期間・使用頻度・思い入れ・重複・場所の圧迫などから「捨てるか残すか」をAIスコアで判定。理由の内訳、生活スタイル診断、あなたの判断を学習するパーソナライズ、捨てた後のシミュレーション、ミニマリスト度スコアまで。登録不要・無料、データと写真はブラウザ内のみで外部送信なし。">
+<link rel="canonical" href="https://nebourocket.is-a.dev/suteru-nokosu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="捨てるか残すかAI｜持ち物の手放し判断をAIが手伝います">
+<meta property="og:description" content="AI判定スコア＋理由の内訳＋あなたの判断を学習。ミニマリスト度と捨てた後の未来が見える無料アプリ。データは端末内のみ。">
+<meta property="og:url" content="https://nebourocket.is-a.dev/suteru-nokosu/">
+<meta property="og:image" content="https://nebourocket.is-a.dev/suteru-nokosu/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"捨てるか残すかAI","url":"https://nebourocket.is-a.dev/suteru-nokosu/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"持ち物をAIスコアで判定し、捨てるか残すかの判断、ミニマリスト度、捨てた後のシミュレーションを支援する無料Webアプリ。判定はすべてブラウザ内で行われ、データや写真が外部送信されることはありません。"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"AI判定はどうやって決まりますか？","acceptedAnswer":{"@type":"Answer","text":"最後に使ってからの期間、使用頻度、思い入れ、買い直しのしやすさ、重複、占める体積、状態、メモに含まれる「いつか使う」などの言い訳ワードを重み付けしてスコア化します。生活スタイル診断で重みがあなた仕様に変わり、あなたの捨てる・残す判断が増えるとブラウザ内の機械学習モデルがあなたの基準を学習します。判定理由の内訳も表示されます。"}},
+{"@type":"Question","name":"写真や持ち物のデータは送信されますか？","acceptedAnswer":{"@type":"Answer","text":"送信されません。写真の解析（明るさ・色・輪郭の多さから見る散らかり指数）も判定も、すべてあなたのブラウザの中で行われます。データはlocalStorageにだけ保存され、アカウントも解析タグもありません。"}},
+{"@type":"Question","name":"無料でどこまで使えますか？","acceptedAnswer":{"@type":"Answer","text":"無料版は持ち物50件まで、AI判定・スワイプ判定・診断・ダッシュボード・シミュレーションが使えます。Pro版（買い切り1,200円予定）で無制限登録、CSV出力、印刷レポート、暗号化バックアップ、重みの手動調整、シナリオ比較が使えるようになります。"}},
+{"@type":"Question","name":"売れるかどうかの目安も分かりますか？","acceptedAnswer":{"@type":"Answer","text":"購入価格・経過年数・状態・カテゴリの売れやすさから中古相場の目安を推定し、売る・譲る・リサイクル・処分のどれが向いているかも提案します。金額はあくまで目安です。"}}]}
+</script>
+<style>
+:root{--bg:#f7f5ef;--card:#fff;--ink:#1c1a17;--mut:#716c61;--line:#e7e1d3;--acc:#0e7490;--acc2:#ea580c;--vio:#6d28d9;--bad:#b91c1c;--ok:#15803d;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(135deg,#102a33,#1e3a5f 60%,#3b2a63);color:#f4f1e8;padding:30px 16px 22px}
+header .wrap,main .wrap,footer .wrap{max-width:1120px;margin:0 auto}
+h1{margin:0 0 6px;font-size:31px;letter-spacing:.02em}header p{margin:0;color:#d5dde6;max-width:800px}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px;font-size:13px;margin:0 6px 10px 0}
+main{padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px}
+h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:16px 0 6px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+nav.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;font-size:15px}
+nav.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.stat{background:#f3efe3;border-radius:12px;padding:12px}.stat b{display:block;font-size:25px;line-height:1.25}.stat span{color:var(--mut);font-size:13px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 2px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0}input[type=checkbox]{width:auto}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:0 12px}
+button.act{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;font-size:15px;margin:10px 8px 0 0}
+button.vio{background:var(--vio)}button.orange{background:var(--acc2)}
+button.sub{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer;margin:10px 8px 0 0}
+button.danger{background:#fff;color:var(--bad);border:1px solid #f0c9c9;border-radius:8px;padding:6px 10px;cursor:pointer}
+button.small{padding:5px 10px;font-size:13px;margin:4px 4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.tag{display:inline-block;background:#e0f2f7;color:var(--acc);border-radius:999px;padding:1px 9px;font-size:12px;margin:0 4px 2px 0}
+.tag.warn{background:#fdf0e2;color:var(--warn)}.tag.bad{background:#fdeaea;color:var(--bad)}.tag.ok{background:#e6f4ea;color:var(--ok)}.tag.vio{background:#efe9fd;color:var(--vio)}
+.mut{color:var(--mut);font-size:13px}.bar{height:9px;background:#eee7d8;border-radius:99px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--acc2)}
+.bar.blue i{background:var(--acc)}.bar.green i{background:var(--ok)}.bar.violet i{background:var(--vio)}
+.score{font-size:30px;font-weight:800;line-height:1.1}
+.itemcard{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdf8}
+.itemcard img{width:100%;height:150px;object-fit:cover;border-radius:10px;background:#eee}
+.factor{display:grid;grid-template-columns:118px 1fr 52px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.swipecard{max-width:520px;margin:0 auto;border:2px solid var(--line);border-radius:20px;padding:20px;background:#fff;text-align:center;box-shadow:0 8px 30px rgba(30,30,20,.08)}
+.swipecard img{width:100%;height:220px;object-fit:cover;border-radius:14px}
+.swipebtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.swipebtns button{font-size:17px;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;color:#fff}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;max-width:560px}
+.heat i{aspect-ratio:1;border-radius:3px;background:#eee7d8;display:block}
+.heat i.l1{background:#a7d7c5}.heat i.l2{background:#4caf8a}.heat i.l3{background:#0e7490}
+.lock{background:#fdf6e9;border:1px dashed var(--warn);border-radius:12px;padding:12px}
+footer{padding:24px 16px 42px;color:var(--mut);font-size:13px}a{color:var(--acc)}
+@media print{nav.tabs,header,button,.noprint{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="badge">AI判定・理由つき</span><span class="badge">あなたの判断を学習</span><span class="badge">写真もデータも外部送信なし</span>
+<h1>捨てるか残すかAI</h1>
+<p>持ち物を登録すると、「これ、捨てれるんじゃないか」をAIがスコアと理由の内訳で判定します。生活スタイル診断で判定基準はあなた仕様に変わり、捨てる・残すの判断を重ねるほど、ブラウザの中の機械学習モデルがあなたの基準を覚えていきます。登録不要・無料。判定も写真解析もすべてこの端末の中で行われ、サーバーには何も送られません。</p>
+</div></header>
+<main><div class="wrap">
+<nav class="tabs" id="tabs"></nav>
+<div id="view"></div>
+
+<section class="card">
+<h2>捨てるか残すかAIの使い方</h2>
+<p>まずは「持ち物」タブから、気になっているものを登録してください。最後に使った時期、使用頻度、思い入れ、「なくしたら買い直すか」を入れるだけで、AI判定タブに手放しスコアと理由の内訳が出ます。迷うものは「スワイプ判定」で1つずつ直感で仕分けると、判断がそのまま学習データになります。</p>
+<h3>判定の仕組み（説明できるAI）</h3>
+<p>スコアは、放置期間・使用頻度の低さ・思い入れの低さ・買い直しのしやすさ・重複・占める体積・状態の悪さ・メモに含まれる「いつか使う」「もったいない」などの言い訳ワードを重み付けしたモデルで計算します。ブラックボックスにはせず、どの要素が何点効いたかをすべて表示します。生活スタイル診断（思い出重視か、空間重視か、お金重視かなど）で重みが変わり、さらにあなたの実際の判断をロジスティック回帰で学習して、ルール判定とブレンドします。</p>
+<h3>写真解析も端末の中で</h3>
+<p>持ち物の写真を付けると、明るさ・色のばらつき・輪郭の多さから「散らかり指数」をその場で計算します。写真がアップロードされることはありません。似た名前の持ち物は文字の重なりから自動で重複候補として検出します。</p>
+<h3>持ち物カルテとの違い</h3>
+<p><a href="https://nebourocket.is-a.dev/mochimono-karte/">持ち物カルテ</a>は「1回あたりコスト・引っ越し箱詰め・防災備蓄」の管理アプリです。こちらは「捨てるか残すかの判断そのもの」をAIと一緒に進めるアプリで、ミニマリスト度スコア、捨てた後の空間のシミュレーション、習慣トラッキングまでを扱います。</p>
+<h2>よくある質問</h2>
+<h3>無料で使えますか？</h3><p>無料で使えます。登録も不要です。無料版は持ち物50件までで、AI判定・スワイプ判定・診断・ダッシュボード・シミュレーションが使えます。Pro版（買い切り1,200円予定・準備中）で無制限登録、CSV出力、印刷レポート、暗号化バックアップ、判定の重みの手動調整、シナリオ比較が使えるようになります。</p>
+<h3>データはどこに保存されますか？</h3><p>すべてあなたのブラウザ内（localStorage）にだけ保存されます。サーバー送信・アカウント・解析タグはありません。JSONで書き出してバックアップできます。</p>
+<h3>AIの判定は絶対ですか？</h3><p>いいえ。スコアは判断材料の整理です。思い入れのあるものは、スコアが高くても残してかまいません。最終判断はあなたがします。</p>
+<h3>ほかの無料ツール</h3>
+<p><a href="https://nebourocket.is-a.dev/mochimono-karte/">持ち物カルテ</a>／<a href="https://nebourocket.is-a.dev/subscription-audit/">サブスク棚卸し</a>／<a href="https://nebourocket.is-a.dev/shift-salary/">バイト給料計算ツール</a>／<a href="https://nebourocket.is-a.dev/exercise-search/">筋トレ種目サーチ</a>／<a href="https://nebourocket.is-a.dev/nebourocket_blog/">ブログ</a></p>
+</section>
+</div></main>
+<footer><div class="wrap">捨てるか残すかAI — 判定・学習・写真解析はすべて端末内。スコアと金額は目安です。</div></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const el=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const yen=n=>n==null||!isFinite(n)?"—":"¥"+Math.round(n).toLocaleString("ja-JP");
+const today=()=>new Date().toISOString().slice(0,10);
+const daysBetween=(a,b)=>Math.floor((new Date(b)-new Date(a))/864e5);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY="suteru-nokosu-v1",PKEY="suteru-nokosu-pro";
+const FREE_LIMIT=50;
+let S={items:[],profile:null,customWeights:null,model:null,history:[],habits:{},goal:{targetItems:100},plan:null,scenarios:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.items))S=Object.assign(S,s)}catch(e){}
+let pro=localStorage.getItem(PKEY)==="1";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("保存容量を超えました。写真の多い持ち物を減らすか、JSON書き出しでバックアップしてください。")}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const CATS=["衣類","家具","家電","キッチン用品","本・メディア","日用品","趣味・コレクション","書類・紙類","美容・健康","その他"];
+const ROOMS=["リビング","キッチン","寝室","クローゼット","洗面・浴室","玄関","書斎・デスク","収納・押し入れ","その他"];
+const LIQUIDITY={"衣類":.35,"家具":.3,"家電":.55,"キッチン用品":.3,"本・メディア":.4,"日用品":.15,"趣味・コレクション":.6,"書類・紙類":.02,"美容・健康":.2,"その他":.3};
+const EXCUSES=[["いつか",8],["もったいない",7],["高かった",7],["思い出",5],["念のため",6],["予備",5],["セール",6],["ポイント",4],["プレゼント",5],["痩せたら",8],["流行",4],["限定",5],["なんとなく",6],["とりあえず",6]];
+/* ---------- パーソナライズ: 診断で決まる重み ---------- */
+const BASE_W={idle:26,freq:16,sentiment:18,replace:12,dup:10,volume:8,condition:6,excuse:8,rebuy:14};
+function weights(){
+  if(pro&&S.customWeights)return S.customWeights;
+  const w=Object.assign({},BASE_W),p=S.profile;
+  if(p){ // 診断軸: space/memory/money/simple/eco 各0..1
+    w.volume*=0.6+p.space*1.1; w.idle*=0.8+p.simple*0.7;
+    w.sentiment*=0.6+p.memory*1.2; w.excuse*=0.7+(1-p.memory)*0.6;
+    w.replace*=0.8+p.money*0.5; w.dup*=0.8+p.simple*0.6;
+  }
+  return w;
+}
+/* ---------- 特徴量 ---------- */
+function features(it){
+  const idleDays=it.lastUsed?Math.max(0,daysBetween(it.lastUsed,today())):365;
+  const excuseHits=EXCUSES.filter(([k])=>(it.memo||"").includes(k));
+  return{
+    idle:clamp(idleDays/540,0,1), idleDays,
+    freq:clamp(1-Math.log10(1+(it.freq||0)*3)/1.6,0,1),
+    sentiment:clamp((5-(it.sentiment||3))/4,0,1),
+    replace:clamp(((it.replaceable||3)-1)/4,0,1),
+    dup:clamp((it.duplicates||0)/3,0,1),
+    volume:clamp(Math.log10(1+(it.volumeL||0))/2,0,1),
+    condition:{new:0,good:.25,worn:.65,broken:1}[it.condition||"good"],
+    excuse:clamp(excuseHits.reduce((a,[,v])=>a+v,0)/18,0,1), excuseHits:excuseHits.map(([k])=>k),
+    rebuy:it.rebuy==="no"?1:it.rebuy==="unsure"?.55:0
+  };
+}
+const FEAT_KEYS=["idle","freq","sentiment","replace","dup","volume","condition","excuse","rebuy"];
+const FEAT_LABEL={idle:"放置期間",freq:"使用頻度の低さ",sentiment:"思い入れの低さ",replace:"買い直しのしやすさ",dup:"重複",volume:"占める体積",condition:"状態の悪さ",excuse:"言い訳ワード",rebuy:"買い直さない"};
+/* ---------- 学習モデル(ロジスティック回帰・端末内) ---------- */
+function trainModel(){
+  const data=S.items.filter(i=>i.status==="keep"||i.status==="letgo"||i.status==="done")
+    .map(i=>({x:FEAT_KEYS.map(k=>features(i)[k]),y:i.status==="keep"?0:1}));
+  if(data.length<5){S.model=null;return null}
+  let w=FEAT_KEYS.map(()=>0),b=0;const lr=.35,L2=.02;
+  for(let epoch=0;epoch<300;epoch++){
+    const gw=w.map(()=>0);let gb=0;
+    for(const d of data){
+      const z=b+d.x.reduce((a,v,j)=>a+v*w[j],0),p=1/(1+Math.exp(-z)),err=p-d.y;
+      d.x.forEach((v,j)=>gw[j]+=err*v);gb+=err;
+    }
+    w=w.map((v,j)=>v-lr*(gw[j]/data.length+L2*v));b-=lr*gb/data.length;
+  }
+  let correct=0;
+  for(const d of data){const z=b+d.x.reduce((a,v,j)=>a+v*w[j],0);if((z>0?1:0)===d.y)correct++}
+  S.model={w,b,trained:data.length,accuracy:correct/data.length,at:today()};
+  return S.model;
+}
+function mlScore(it){
+  if(!S.model)return null;
+  const f=features(it),z=S.model.b+FEAT_KEYS.reduce((a,k,j)=>a+f[k]*S.model.w[j],0);
+  return 100/(1+Math.exp(-z));
+}
+/* ---------- AI判定 ---------- */
+function judge(it){
+  const f=features(it),w=weights();
+  const totalW=FEAT_KEYS.reduce((a,k)=>a+w[k],0);
+  const parts=FEAT_KEYS.map(k=>({key:k,label:FEAT_LABEL[k],points:f[k]*w[k]/totalW*100,raw:f[k]}))
+    .sort((a,b)=>b.points-a.points);
+  let rule=parts.reduce((a,p)=>a+p.points,0);
+  // 思い入れ最大のものは上限をかける(思い出を勝手に捨てさせない)
+  if((it.sentiment||0)>=5)rule=Math.min(rule,55);
+  const ml=mlScore(it);
+  const score=Math.round(clamp(ml==null?rule:rule*.6+ml*.4,0,100));
+  const verdict=score>=75?"手放し推奨":score>=55?"手放し候補":score>=38?"様子見":"残すのが自然";
+  const confidence=Math.round(clamp(45+Math.abs(score-50)*.9+(S.model?10:0),45,97));
+  return{score,rule:Math.round(rule),ml:ml==null?null:Math.round(ml),parts,verdict,confidence,f};
+}
+function resale(it){
+  if(!it.price)return 0;
+  const age=it.boughtYear?Math.max(0,new Date().getFullYear()-it.boughtYear):2;
+  const cond={new:.85,good:.6,worn:.3,broken:.05}[it.condition||"good"];
+  return Math.round(it.price*Math.pow(.82,age)*cond*(LIQUIDITY[it.cat]||.3)*2/10)*10;
+}
+function route(it){
+  const r=resale(it);
+  if(it.condition==="broken")return["処分・リサイクル","壊れているものは自治体の分別か家電リサイクルへ。"];
+  if(r>=2000)return["売る","中古相場の目安が"+yen(r)+"ほど。フリマ・買取が向いています。"];
+  if(r>=500)return["売るか譲る","目安"+yen(r)+"。手間と相談して、譲るのも手です。"];
+  if(it.condition==="new"||it.condition==="good")return["譲る・寄付","状態が良いので、必要な人に渡すと気持ちよく手放せます。"];
+  return["処分","売る手間より、空間を取り戻す価値が大きそうです。"];
+}
+/* ---------- ミニマリスト度 ---------- */
+function minimalistScore(items){
+  const act=items.filter(i=>i.status!=="done");
+  if(!act.length)return{score:0,parts:[]};
+  const avgJudge=act.reduce((a,i)=>a+judge(i).score,0)/act.length;
+  const decided=act.filter(i=>i.status==="keep"||i.status==="letgo").length/act.length;
+  const dupRatio=act.filter(i=>(i.duplicates||0)>0).length/act.length;
+  const totalVol=act.reduce((a,i)=>a+(i.volumeL||0),0);
+  const goalRatio=clamp(1-act.length/Math.max(1,S.goal.targetItems*1.6),0,1);
+  const parts=[
+    ["手放し候補の少なさ",100-avgJudge,.35],
+    ["判断済みの割合",decided*100,.2],
+    ["重複の少なさ",(1-dupRatio)*100,.15],
+    ["目標件数への近さ",goalRatio*100,.2],
+    ["空間のゆとり",clamp(100-totalVol/30,0,100),.1]
+  ];
+  return{score:Math.round(parts.reduce((a,[,v,w])=>a+v*w,0)),parts,avgJudge:Math.round(avgJudge),totalVol:Math.round(totalVol)};
+}
+function snapshot(){
+  const m=minimalistScore(S.items),d=today();
+  const ex=S.history.find(h=>h.date===d);
+  const row={date:d,score:m.score,items:S.items.filter(i=>i.status!=="done").length,done:S.items.filter(i=>i.status==="done").length};
+  if(ex)Object.assign(ex,row);else S.history.push(row);
+  S.history=S.history.slice(-180);
+}
+function streak(){
+  let n=0;const d=new Date();
+  if(!S.habits[today()])d.setDate(d.getDate()-1);
+  while(S.habits[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function decide(it,status){
+  it.status=status;it.decidedAt=today();
+  if(status==="done"||status==="letgo")S.habits[today()]=(S.habits[today()]||0)+1;
+  trainModel();snapshot();save();
+}
+/* ---------- 重複検出(文字bigram類似度) ---------- */
+function bigrams(s){const t=(s||"").replace(/\s/g,"");const set=new Set();for(let i=0;i<t.length-1;i++)set.add(t.slice(i,i+2));return set}
+function similarPairs(){
+  const act=S.items.filter(i=>i.status!=="done"),out=[];
+  for(let i=0;i<act.length;i++)for(let j=i+1;j<act.length;j++){
+    const a=bigrams(act[i].name),b=bigrams(act[j].name);
+    if(!a.size||!b.size)continue;
+    const inter=[...a].filter(x=>b.has(x)).length,sim=inter/(a.size+b.size-inter);
+    if(sim>=.34)out.push([act[i],act[j],Math.round(sim*100)]);
+  }
+  return out.sort((x,y)=>y[2]-x[2]).slice(0,12);
+}
+/* ---------- UI部品 ---------- */
+let tab="dash",editId=null,filterQ="",simN=5,swipeIdx=0,lastDecision=null;
+const TABS=[["dash","ダッシュボード"],["judge","AI判定"],["swipe","スワイプ判定"],["items","持ち物"],["diag","診断・パーソナライズ"],["sim","シミュレーション"],["habit","習慣・30日プラン"],["data","データ・Pro"]];
+function renderTabs(){const n=$("tabs");n.textContent="";TABS.forEach(([k,l])=>{const b=el("button",tab===k?"on":"",l);b.onclick=()=>{tab=k;render()};n.appendChild(b)})}
+function stat(p,v,l){const d=el("div","stat");d.appendChild(el("b",null,v));d.appendChild(el("span",null,l));p.appendChild(d)}
+function bar(p,pct,cls){const d=el("div","bar "+(cls||""));const i=el("i");i.style.width=clamp(pct,0,100)+"%";d.appendChild(i);p.appendChild(d);return d}
+function verdictTag(v){return el("span","tag "+(v==="手放し推奨"?"bad":v==="手放し候補"?"warn":v==="様子見"?"vio":"ok"),v)}
+function svgEl(tag,attrs){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
+function gauge(score){
+  const s=svgEl("svg",{viewBox:"0 0 200 120",width:"220",role:"img","aria-label":"ミニマリスト度 "+score});
+  const arc=(r,frac,color)=>{const a=Math.PI*(1-frac),x=100+r*Math.cos(a),y=105-r*Math.sin(a);
+    return svgEl("path",{d:`M ${100-r} 105 A ${r} ${r} 0 0 1 ${x} ${y}`,fill:"none",stroke:color,"stroke-width":16,"stroke-linecap":"round"})};
+  s.appendChild(arc(82,1,"#eee7d8"));s.appendChild(arc(82,score/100,score>=70?"#15803d":score>=45?"#0e7490":"#ea580c"));
+  const t=svgEl("text",{x:100,y:92,"text-anchor":"middle","font-size":38,"font-weight":800,fill:"#1c1a17"});t.textContent=score;s.appendChild(t);
+  const t2=svgEl("text",{x:100,y:114,"text-anchor":"middle","font-size":12,fill:"#716c61"});t2.textContent="ミニマリスト度 / 100";s.appendChild(t2);
+  return s;
+}
+function donut(rows){ // rows: [label,value,color]
+  const total=rows.reduce((a,r)=>a+r[1],0)||1;let acc=0;
+  const s=svgEl("svg",{viewBox:"0 0 120 120",width:"150",role:"img"});
+  rows.forEach(([label,v,color])=>{
+    const f=v/total,a0=acc*2*Math.PI-Math.PI/2;acc+=f;const a1=acc*2*Math.PI-Math.PI/2;
+    const large=f>.5?1:0,x0=60+46*Math.cos(a0),y0=60+46*Math.sin(a0),x1=60+46*Math.cos(a1),y1=60+46*Math.sin(a1);
+    if(f>=.999)s.appendChild(svgEl("circle",{cx:60,cy:60,r:46,fill:"none",stroke:color,"stroke-width":20}));
+    else if(f>0)s.appendChild(svgEl("path",{d:`M ${x0} ${y0} A 46 46 0 ${large} 1 ${x1} ${y1}`,fill:"none",stroke:color,"stroke-width":20}));
+  });
+  return s;
+}
+function trendChart(){
+  const h=S.history.slice(-30);
+  if(h.length<2)return el("p","mut","履歴は日が進むとここに線で表示されます。");
+  const s=svgEl("svg",{viewBox:"0 0 560 160",width:"100%",role:"img","aria-label":"ミニマリスト度の推移"});
+  const pts=h.map((r,i)=>[20+i*(520/(h.length-1)),140-r.score*1.2]);
+  s.appendChild(svgEl("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:"#0e7490","stroke-width":3}));
+  pts.forEach(p=>s.appendChild(svgEl("circle",{cx:p[0],cy:p[1],r:3.5,fill:"#ea580c"})));
+  const t=svgEl("text",{x:20,y:158,"font-size":11,fill:"#716c61"});t.textContent=h[0].date+" 〜 "+h[h.length-1].date;s.appendChild(t);
+  return s;
+}
+const COLORS=["#0e7490","#ea580c","#6d28d9","#15803d","#b45309","#be185d","#334155","#65a30d","#0369a1","#a16207"];
+function emptyHint(v){
+  const c=el("section","card");c.appendChild(el("h2",null,"まずは持ち物を登録してみてください"));
+  c.appendChild(el("p",null,"「持ち物」タブから登録するか、サンプルデータで動きを試せます。サンプルはあとでまとめて消せます。"));
+  const b=el("button","act","サンプル12件を入れて試す");b.onclick=()=>{addSamples();render()};c.appendChild(b);
+  const b2=el("button","sub","持ち物を登録する");b2.onclick=()=>{tab="items";render()};c.appendChild(b2);
+  v.appendChild(c);
+}
+function addSamples(){
+  const d=n=>{const x=new Date();x.setDate(x.getDate()-n);return x.toISOString().slice(0,10)};
+  const rows=[
+    ["着ていないコート","衣類","クローゼット",18000,3,d(420),0,2,4,1,18,"good","no","いつか着るかも。セールで買った"],
+    ["毎日使うマグカップ","キッチン用品","キッチン",1500,1,d(0),30,5,3,0,1,"good","yes",""],
+    ["使っていないホームベーカリー","家電","キッチン",12800,4,d(700),0,1,4,0,25,"good","no","もったいない。高かった"],
+    ["読み返さないビジネス書 8冊","本・メディア","書斎・デスク",12000,2,d(300),1,2,5,0,12,"good","no","いつか読み返す"],
+    ["予備の充電ケーブル 4本","家電","書斎・デスク",3200,1,d(180),2,1,5,3,1,"good","no","念のため予備"],
+    ["思い出の旅行チケット","書類・紙類","収納・押し入れ",0,5,d(1500),0,5,1,0,1,"worn","no","思い出"],
+    ["週3回使うランニングシューズ","衣類","玄関",11000,1,d(2),12,4,2,0,4,"worn","yes",""],
+    ["壊れた傘","日用品","玄関",2000,3,d(500),0,1,5,1,3,"broken","no",""],
+    ["ヨガマット","趣味・コレクション","リビング",4500,2,d(90),4,3,4,0,8,"good","unsure","痩せたら本気出す"],
+    ["来客用の布団セット","家具","収納・押し入れ",15000,6,d(900),0,2,3,0,90,"good","unsure","念のため"],
+    ["毎日使うノートPC","家電","書斎・デスク",140000,2,d(0),30,5,1,0,3,"good","yes",""],
+    ["使っていないサウナハット","趣味・コレクション","洗面・浴室",2800,1,d(240),0,2,5,0,2,"new","no","なんとなく買った"]
+  ];
+  rows.forEach(r=>S.items.push({id:uid(),name:r[0],cat:r[1],room:r[2],price:r[3],boughtYear:new Date().getFullYear()-r[4],lastUsed:r[5],freq:r[6],sentiment:r[7],replaceable:r[8],duplicates:r[9],volumeL:r[10],condition:r[11],rebuy:r[12],memo:r[13],status:"undecided",sample:true}));
+  trainModel();snapshot();save();
+}
+/* ---------- ダッシュボード ---------- */
+function viewDash(v){
+  if(!S.items.length)return emptyHint(v);
+  const act=S.items.filter(i=>i.status!=="done"),done=S.items.filter(i=>i.status==="done");
+  const m=minimalistScore(S.items);
+  const judged=act.map(i=>({it:i,j:judge(i)})).sort((a,b)=>b.j.score-a.j.score);
+  const c=el("section","card");c.appendChild(el("h2",null,"ダッシュボード"));
+  const g=el("div","grid2");
+  const left=el("div");left.appendChild(gauge(m.score));
+  m.parts.forEach(([label,val])=>{const f=el("div","factor");f.appendChild(el("span",null,label));bar(f,val,"blue");f.appendChild(el("span",null,Math.round(val)+"点"));left.appendChild(f)});
+  g.appendChild(left);
+  const right=el("div");const sg=el("div","grid");
+  stat(sg,act.length+"件","現在の持ち物（目標 "+S.goal.targetItems+"件）");
+  stat(sg,judged.filter(x=>x.j.score>=55).length+"件","手放し候補（スコア55以上）");
+  stat(sg,m.totalVol+"L","占めている体積の合計");
+  stat(sg,yen(judged.filter(x=>x.j.score>=55).reduce((a,x)=>a+resale(x.it),0)),"候補を売った場合の目安合計");
+  stat(sg,done.length+"件","手放し完了");
+  stat(sg,streak()+"日","連続の捨て活（習慣）");
+  right.appendChild(sg);
+  right.appendChild(el("p","mut",S.profile?"診断タイプ: "+S.profile.type+"（判定の重みはあなた仕様です）":"生活スタイル診断をすると、判定の重みがあなた仕様になります。「診断・パーソナライズ」タブへ。"));
+  right.appendChild(el("p","mut",S.model?("学習モデル: あなたの判断"+S.model.trained+"件を学習済み（再現率"+Math.round(S.model.accuracy*100)+"%）。判定はルール6割＋学習4割のブレンドです。"):"学習モデル: 捨てる・残すの判断が5件たまると、あなたの基準を学習し始めます。"));
+  g.appendChild(right);c.appendChild(g);v.appendChild(c);
+
+  const c2=el("section","card");c2.appendChild(el("h2",null,"今日の「これ捨てれるんじゃないか」トップ5"));
+  judged.filter(x=>x.it.status==="undecided"||x.it.status==="hold").slice(0,5).forEach(({it,j})=>{
+    const row=el("div","factor");row.style.gridTemplateColumns="1fr 130px 110px";
+    const name=el("span");name.appendChild(el("b",null,it.name));name.appendChild(el("span","mut","（"+it.room+"）"));row.appendChild(name);
+    bar(row,j.score);const sc=el("span");sc.appendChild(el("b",null,j.score+"点 "));sc.appendChild(verdictTag(j.verdict));row.appendChild(sc);
+    c2.appendChild(row);
+  });
+  const b=el("button","act orange","スワイプで仕分ける");b.onclick=()=>{tab="swipe";swipeIdx=0;render()};c2.appendChild(b);
+  v.appendChild(c2);
+
+  const c3=el("section","card");c3.appendChild(el("h2",null,"カテゴリと部屋の内訳"));
+  const g3=el("div","grid2");
+  const catRows=CATS.map((cat,i)=>[cat,act.filter(x=>x.cat===cat).length,COLORS[i]]).filter(r=>r[1]>0);
+  const dl=el("div");dl.appendChild(donut(catRows));
+  catRows.forEach(([label,n,color])=>{const p=el("p","mut");const dot=el("span","tag",label+" "+n+"件");dot.style.background=color+"22";dot.style.color=color;p.appendChild(dot);dl.appendChild(p)});
+  g3.appendChild(dl);
+  const dr=el("div");dr.appendChild(el("h3",null,"部屋別（件数）"));
+  ROOMS.map(r=>[r,act.filter(x=>x.room===r).length]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]).forEach(([r,n])=>{
+    const f=el("div","factor");f.appendChild(el("span",null,r));bar(f,n/Math.max(1,act.length)*100,"green");f.appendChild(el("span",null,n+"件"));dr.appendChild(f);
+  });
+  const pairs=similarPairs();
+  if(pairs.length){dr.appendChild(el("h3",null,"似ている持ち物（重複候補を自動検出）"));
+    pairs.slice(0,5).forEach(([a,b2,sim])=>dr.appendChild(el("p","mut","「"+a.name+"」と「"+b2.name+"」が"+sim+"%似ています"))); }
+  g3.appendChild(dr);c3.appendChild(g3);v.appendChild(c3);
+
+  const c4=el("section","card");c4.appendChild(el("h2",null,"ミニマリスト度の推移"));c4.appendChild(trendChart());v.appendChild(c4);
+}
+/* ---------- AI判定 ---------- */
+function factorRows(parent,j){
+  j.parts.filter(p=>p.points>=.5).forEach(p=>{
+    const f=el("div","factor");f.appendChild(el("span",null,p.label));bar(f,p.points*4,p.points>=10?"":"blue");
+    f.appendChild(el("span",null,"+"+p.points.toFixed(1)));parent.appendChild(f);
+  });
+  if(j.f.excuseHits.length)parent.appendChild(el("p","mut","メモの言い訳ワード検出: "+j.f.excuseHits.map(k=>"「"+k+"」").join(" ")));
+}
+function viewJudge(v){
+  if(!S.items.length)return emptyHint(v);
+  const c=el("section","card");c.appendChild(el("h2",null,"AI判定（スコア順）"));
+  c.appendChild(el("p","mut","スコアが高いほど「手放せる可能性が高い」持ち物です。理由の内訳つきで、最終判断はあなたがします。"));
+  const q=el("input");q.placeholder="名前で絞り込み";q.value=filterQ;q.oninput=()=>{filterQ=q.value;render();const n=$("jq");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}};q.id="jq";c.appendChild(q);
+  v.appendChild(c);
+  S.items.filter(i=>i.status!=="done"&&(!filterQ||i.name.includes(filterQ)))
+    .map(it=>({it,j:judge(it)})).sort((a,b)=>b.j.score-a.j.score)
+    .forEach(({it,j})=>{
+      const card=el("section","card");const g=el("div","grid2");
+      const left=el("div");
+      if(it.photo){const img=el("img");img.src=it.photo;img.alt=it.name;img.style.cssText="width:100%;height:170px;object-fit:cover;border-radius:12px";left.appendChild(img)}
+      left.appendChild(el("h3",null,it.name));
+      const tags=el("p");[it.cat,it.room].forEach(t=>tags.appendChild(el("span","tag",t)));
+      tags.appendChild(el("span","tag "+(it.status==="keep"?"ok":it.status==="letgo"?"bad":it.status==="hold"?"vio":"warn"),
+        {undecided:"未判定",keep:"残すと決定",letgo:"手放すと決定",hold:"保留"}[it.status]||it.status));
+      left.appendChild(tags);
+      left.appendChild(el("p","mut","最後に使った: "+(it.lastUsed||"不明")+"（"+j.f.idleDays+"日前）／ 月"+(it.freq||0)+"回使用 ／ 思い入れ "+(it.sentiment||3)+"/5 ／ 体積 "+(it.volumeL||0)+"L"));
+      if(it.photoStats)left.appendChild(el("p","mut","写真解析: 散らかり指数 "+it.photoStats.clutter+" / 明るさ "+it.photoStats.brightness+" / 主な色 "+it.photoStats.colors.join("・")));
+      const [r,why]=route(it);
+      left.appendChild(el("p",null,"おすすめの手放し方: "+r));left.appendChild(el("p","mut",why));
+      const btns=el("div");
+      [["letgo","手放す","act orange"],["keep","残す","act"],["hold","保留","sub"],["done","手放し完了","sub"]].forEach(([st,label,cls])=>{
+        const b=el("button",cls+" small",label);b.onclick=()=>{decide(it,st);render()};btns.appendChild(b);
+      });
+      left.appendChild(btns);g.appendChild(left);
+      const right=el("div");
+      const sc=el("div","score",j.score+"点");right.appendChild(sc);
+      const vt=el("p");vt.appendChild(verdictTag(j.verdict));
+      vt.appendChild(el("span","mut"," 確信度 "+j.confidence+"% ／ ルール "+j.rule+"点"+(j.ml!=null?" ／ 学習モデル "+j.ml+"点":"")));right.appendChild(vt);
+      factorRows(right,j);g.appendChild(right);
+      card.appendChild(g);v.appendChild(card);
+    });
+}
+/* ---------- スワイプ判定 ---------- */
+function viewSwipe(v){
+  const queue=S.items.filter(i=>i.status==="undecided"||i.status==="hold")
+    .map(it=>({it,j:judge(it)})).sort((a,b)=>b.j.score-a.j.score);
+  const c=el("section","card");c.appendChild(el("h2",null,"スワイプ判定"));
+  if(!queue.length){c.appendChild(el("p",null,"未判定の持ち物はありません。全部仕分け済みです。"));v.appendChild(c);return}
+  if(swipeIdx>=queue.length)swipeIdx=0;
+  const {it,j}=queue[swipeIdx];
+  c.appendChild(el("p","mut","残り "+queue.length+"件 ／ キーボード: ←手放す →残す ↓保留"));
+  const card=el("div","swipecard");
+  if(it.photo){const img=el("img");img.src=it.photo;img.alt=it.name;card.appendChild(img)}
+  card.appendChild(el("h3",null,it.name));
+  card.appendChild(el("p","mut",it.cat+" ／ "+it.room+" ／ 最後に使ったのは"+j.f.idleDays+"日前 ／ 月"+(it.freq||0)+"回 ／ 思い入れ"+(it.sentiment||3)+"/5"));
+  if(it.memo)card.appendChild(el("p",null,"「"+it.memo+"」"));
+  const sc=el("div","score","AI "+j.score+"点");card.appendChild(sc);
+  const vt=el("p");vt.appendChild(verdictTag(j.verdict));card.appendChild(vt);
+  const top=j.parts.filter(p=>p.points>=3).slice(0,3).map(p=>p.label).join("・");
+  if(top)card.appendChild(el("p","mut","主な理由: "+top));
+  const btns=el("div","swipebtns");
+  const mk=(label,color,st)=>{const b=el("button",null,label);b.style.background=color;b.onclick=()=>{lastDecision={id:it.id,prev:it.status};decide(it,st);render()};btns.appendChild(b)};
+  mk("← 手放す","#ea580c","letgo");mk("保留","#6d28d9","hold");mk("残す →","#15803d","keep");
+  card.appendChild(btns);
+  if(lastDecision){const u=el("button","sub small","直前の判断を取り消す");u.onclick=()=>{
+    const t=S.items.find(x=>x.id===lastDecision.id);if(t){t.status=lastDecision.prev;trainModel();snapshot();save()}lastDecision=null;render()};card.appendChild(u)}
+  c.appendChild(card);v.appendChild(c);
+}
+document.addEventListener("keydown",e=>{
+  if(tab!=="swipe"||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  const queue=S.items.filter(i=>i.status==="undecided"||i.status==="hold").map(it=>({it,j:judge(it)})).sort((a,b)=>b.j.score-a.j.score);
+  if(!queue.length)return;const it=queue[Math.min(swipeIdx,queue.length-1)].it;
+  const st=e.key==="ArrowLeft"?"letgo":e.key==="ArrowRight"?"keep":e.key==="ArrowDown"?"hold":null;
+  if(st){lastDecision={id:it.id,prev:it.status};decide(it,st);render()}
+});
+/* ---------- 写真解析(端末内Canvas) ---------- */
+function analyzePhoto(file,cb){
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+    const W=160,H=Math.max(1,Math.round(160*img.height/img.width));
+    const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    const cx=cv.getContext("2d");cx.drawImage(img,0,0,W,H);
+    const d=cx.getImageData(0,0,W,H).data;
+    let bright=0;const buckets={};const gray=new Float32Array(W*H);
+    for(let i=0;i<W*H;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];
+      gray[i]=.299*r+.587*g+.114*b;bright+=gray[i];
+      const key=[r,g,b].map(x=>Math.round(x/64)*64).join(",");
+      buckets[key]=(buckets[key]||0)+1;}
+    let edges=0;
+    for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+      const gx=gray[y*W+x+1]-gray[y*W+x-1],gy=gray[(y+1)*W+x]-gray[(y-1)*W+x];
+      if(Math.abs(gx)+Math.abs(gy)>60)edges++;
+    }
+    const colorName=rgb=>{const[r,g,b]=rgb.split(",").map(Number);
+      if(r>200&&g>200&&b>200)return"白系";if(r<60&&g<60&&b<60)return"黒系";
+      if(Math.abs(r-g)<25&&Math.abs(g-b)<25)return"グレー系";
+      return r>=g&&r>=b?"赤・茶系":g>=b?"緑系":"青系"};
+    const colors=Object.entries(buckets).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>colorName(k));
+    const stats={clutter:Math.round(clamp(edges/(W*H)*220,0,100)),brightness:Math.round(bright/(W*H)/2.55),colors:[...new Set(colors)]};
+    const tw=320,th=Math.max(1,Math.round(320*img.height/img.width));
+    const tc=document.createElement("canvas");tc.width=tw;tc.height=th;
+    tc.getContext("2d").drawImage(img,0,0,tw,th);
+    URL.revokeObjectURL(url);
+    cb(tc.toDataURL("image/jpeg",.72),stats);
+  };
+  img.onerror=()=>cb(null,null);
+  img.src=url;
+}
+/* ---------- 持ち物 CRUD ---------- */
+function field(parent,label,input){const w=el("div");w.appendChild(el("label",null,label));w.appendChild(input);parent.appendChild(w);return input}
+function textIn(val,type){const i=el("input");i.type=type||"text";if(val!=null)i.value=val;return i}
+function selIn(options,val){const s=el("select");options.forEach(o=>{const op=el("option",null,o[1]);op.value=o[0];if(String(o[0])===String(val))op.selected=true;s.appendChild(op)});return s}
+function viewItems(v){
+  const editing=S.items.find(i=>i.id===editId);
+  const c=el("section","card");c.appendChild(el("h2",null,editing?"持ち物を編集":"持ち物を登録"));
+  c.appendChild(el("p","mut","無料版は"+FREE_LIMIT+"件まで（現在 "+S.items.filter(i=>i.status!=="done").length+"件）。写真は端末内で解析され、外部送信されません。"));
+  const f=el("div","form");
+  const name=field(f,"名前",textIn(editing?editing.name:""));
+  const cat=field(f,"カテゴリ",selIn(CATS.map(x=>[x,x]),editing?editing.cat:"その他"));
+  const room=field(f,"場所",selIn(ROOMS.map(x=>[x,x]),editing?editing.room:"リビング"));
+  const price=field(f,"購入価格（円）",textIn(editing?editing.price:"","number"));
+  const year=field(f,"購入した年",textIn(editing?editing.boughtYear:new Date().getFullYear(),"number"));
+  const last=field(f,"最後に使った日",textIn(editing?editing.lastUsed:today(),"date"));
+  const freq=field(f,"使用頻度（月何回）",textIn(editing?editing.freq:1,"number"));
+  const sent=field(f,"思い入れ（1〜5）",selIn([[1,"1 ほぼない"],[2,"2"],[3,"3 ふつう"],[4,"4"],[5,"5 とても大事"]],editing?editing.sentiment:3));
+  const repl=field(f,"買い直しのしやすさ（1〜5）",selIn([[1,"1 買い直せない"],[2,"2"],[3,"3 ふつう"],[4,"4"],[5,"5 すぐ買える"]],editing?editing.replaceable:3));
+  const dup=field(f,"同じようなものの数",textIn(editing?editing.duplicates:0,"number"));
+  const vol=field(f,"占める体積（リットル目安）",textIn(editing?editing.volumeL:5,"number"));
+  const cond=field(f,"状態",selIn([["new","新品同様"],["good","良い"],["worn","傷んでいる"],["broken","壊れている"]],editing?editing.condition:"good"));
+  const rebuy=field(f,"なくなったら買い直す？",selIn([["yes","買い直す"],["unsure","わからない"],["no","買い直さない"]],editing?editing.rebuy:"unsure"));
+  const memo=field(f,"メモ（言い訳も正直に）",textIn(editing?editing.memo:""));
+  const photoIn=el("input");photoIn.type="file";photoIn.accept="image/*";
+  field(f,"写真（任意・端末内解析）",photoIn);
+  c.appendChild(f);
+  let pendingPhoto=editing?editing.photo:null,pendingStats=editing?editing.photoStats:null;
+  const photoNote=el("p","mut",pendingStats?"写真解析済み: 散らかり指数 "+pendingStats.clutter:"");
+  c.appendChild(photoNote);
+  photoIn.onchange=()=>{const file=photoIn.files[0];if(!file)return;
+    photoNote.textContent="写真を解析中…";
+    analyzePhoto(file,(dataUrl,stats)=>{pendingPhoto=dataUrl;pendingStats=stats;
+      photoNote.textContent=stats?"写真解析完了: 散らかり指数 "+stats.clutter+" / 明るさ "+stats.brightness+" / 主な色 "+stats.colors.join("・"):"写真を読み込めませんでした。";});};
+  const saveBtn=el("button","act",editing?"更新する":"登録してAI判定へ");
+  saveBtn.onclick=()=>{
+    if(!name.value.trim()){alert("名前を入れてください。");return}
+    if(!editing&&!pro&&S.items.filter(i=>i.status!=="done").length>=FREE_LIMIT){alert("無料版は"+FREE_LIMIT+"件までです。Pro版で無制限になります。");return}
+    const data={name:name.value.trim(),cat:cat.value,room:room.value,price:+price.value||0,
+      boughtYear:+year.value||new Date().getFullYear(),lastUsed:last.value||today(),freq:+freq.value||0,
+      sentiment:+sent.value,replaceable:+repl.value,duplicates:+dup.value||0,volumeL:+vol.value||0,
+      condition:cond.value,rebuy:rebuy.value,memo:memo.value,photo:pendingPhoto,photoStats:pendingStats};
+    if(editing)Object.assign(editing,data);
+    else S.items.push(Object.assign({id:uid(),status:"undecided"},data));
+    editId=null;trainModel();snapshot();save();tab="judge";render();
+  };
+  c.appendChild(saveBtn);
+  if(editing){const b=el("button","sub","編集をやめる");b.onclick=()=>{editId=null;render()};c.appendChild(b)}
+  const smp=el("button","sub","サンプル12件を追加");smp.onclick=()=>{addSamples();render()};c.appendChild(smp);
+  v.appendChild(c);
+
+  const c2=el("section","card");c2.appendChild(el("h2",null,"持ち物一覧"));
+  if(!S.items.length)c2.appendChild(el("p","mut","まだ登録がありません。"));
+  const t=el("table");const hr=el("tr");
+  ["名前","場所","AIスコア","状態","操作"].forEach(h=>hr.appendChild(el("th",null,h)));t.appendChild(hr);
+  S.items.map(it=>({it,j:judge(it)})).sort((a,b)=>b.j.score-a.j.score).forEach(({it,j})=>{
+    const tr=el("tr");
+    tr.appendChild(el("td",null,it.name+(it.sample?"（サンプル）":"")));
+    tr.appendChild(el("td",null,it.room));
+    tr.appendChild(el("td",null,it.status==="done"?"—":j.score+"点"));
+    tr.appendChild(el("td",null,{undecided:"未判定",keep:"残す",letgo:"手放す",hold:"保留",done:"手放し完了"}[it.status]));
+    const ops=el("td");
+    const e=el("button","sub small","編集");e.onclick=()=>{editId=it.id;render();window.scrollTo(0,0)};ops.appendChild(e);
+    const d=el("button","danger small","削除");d.onclick=()=>{if(confirm("「"+it.name+"」を削除しますか？")){S.items=S.items.filter(x=>x.id!==it.id);trainModel();snapshot();save();render()}};ops.appendChild(d);
+    tr.appendChild(ops);t.appendChild(tr);
+  });
+  c2.appendChild(t);
+  if(S.items.some(i=>i.sample)){const b=el("button","sub","サンプルをまとめて削除");b.onclick=()=>{S.items=S.items.filter(i=>!i.sample);trainModel();snapshot();save();render()};c2.appendChild(b)}
+  v.appendChild(c2);
+}
+/* ---------- 生活スタイル診断 ---------- */
+const QUESTIONS=[
+  ["思い出の品は、使わなくても手元に置いておきたい","memory"],
+  ["部屋に余白があると、それだけで落ち着く","space"],
+  ["買った値段を思うと、なかなか手放せない","money"],
+  ["掃除や管理の手間を減らすことが一番大事だ","simple"],
+  ["捨てるより、誰かに使ってもらう・リサイクルしたい","eco"],
+  ["写真に残せば、モノ自体は手放せる気がする","space"],
+  ["「いつか使うかも」で取ってあるものが多い","memory"],
+  ["売れるものは、少しでもお金に変えたい","money"],
+  ["持ち物が少ない人の暮らしに憧れる","simple"],
+  ["環境のために、買う量自体を減らしたい","eco"]
+];
+function viewDiag(v){
+  const c=el("section","card");c.appendChild(el("h2",null,"生活スタイル診断（10問）"));
+  c.appendChild(el("p","mut","答えると、AI判定の重みがあなた仕様に変わります。思い出重視の人には思い入れを重く、空間重視の人には体積を重く見るようになります。"));
+  const answers=(S.profile&&S.profile.answers)||QUESTIONS.map(()=>3);
+  const selects=QUESTIONS.map(([q],i)=>{
+    const row=el("div","factor");row.style.gridTemplateColumns="1fr 170px";
+    row.appendChild(el("span",null,(i+1)+". "+q));
+    const s=selIn([[1,"まったく違う"],[2,"あまり当てはまらない"],[3,"どちらとも"],[4,"当てはまる"],[5,"とても当てはまる"]],answers[i]);
+    row.appendChild(s);c.appendChild(row);return s;
+  });
+  const b=el("button","act vio","診断して判定基準を私仕様にする");
+  b.onclick=()=>{
+    const ans=selects.map(s=>+s.value),axes={memory:0,space:0,money:0,simple:0,eco:0},cnt={memory:0,space:0,money:0,simple:0,eco:0};
+    QUESTIONS.forEach(([,axis],i)=>{axes[axis]+=(ans[i]-1)/4;cnt[axis]++});
+    for(const k in axes)axes[k]/=cnt[k];
+    const types=[
+      ["memory","思い出アーカイブ型","思い入れを守りながら、思い出でないものから手放す判定にします。"],
+      ["space","余白ハンター型","場所を圧迫するものに厳しく、空間の回復を優先します。"],
+      ["money","価値回収型","売れるうちに手放す提案を強め、買い直しやすさを重く見ます。"],
+      ["simple","身軽さ追求型","放置と重複に厳しく、管理の手間を減らす判定にします。"],
+      ["eco","循環ライフ型","譲る・リサイクルの提案を優先し、買う量を減らす視点を入れます。"]
+    ];
+    const top=types.sort((a,b2)=>axes[b2[0]]-axes[a[0]])[0];
+    S.profile=Object.assign({},axes,{type:top[1],desc:top[2],answers:ans,at:today()});
+    save();render();
+  };
+  c.appendChild(b);v.appendChild(c);
+  if(S.profile){
+    const c2=el("section","card");c2.appendChild(el("h2",null,"あなたのタイプ: "+S.profile.type));
+    c2.appendChild(el("p",null,S.profile.desc));
+    [["思い出重視","memory"],["空間重視","space"],["お金重視","money"],["身軽さ重視","simple"],["環境重視","eco"]].forEach(([label,k])=>{
+      const f=el("div","factor");f.appendChild(el("span",null,label));bar(f,S.profile[k]*100,"violet");f.appendChild(el("span",null,Math.round(S.profile[k]*100)));c2.appendChild(f);
+    });
+    c2.appendChild(el("h3",null,"いまの判定の重み"));
+    const w=weights(),tw=FEAT_KEYS.reduce((a,k)=>a+w[k],0);
+    FEAT_KEYS.forEach(k=>{const f=el("div","factor");f.appendChild(el("span",null,FEAT_LABEL[k]));bar(f,w[k]/tw*100*2.2,"blue");f.appendChild(el("span",null,Math.round(w[k]/tw*100)+"%"));c2.appendChild(f)});
+    v.appendChild(c2);
+  }
+  const c3=el("section","card");c3.appendChild(el("h2",null,"学習モデル（あなたの判断を覚える）"));
+  if(S.model){
+    c3.appendChild(el("p",null,"あなたの判断 "+S.model.trained+"件をロジスティック回帰で学習済み。再現率 "+Math.round(S.model.accuracy*100)+"%（学習日 "+S.model.at+"）。判定スコアはルール6割＋学習モデル4割です。"));
+    if(pro){
+      c3.appendChild(el("h3",null,"学習した重み（プラス＝手放す方向に効く）"));
+      FEAT_KEYS.forEach((k,j)=>{const f=el("div","factor");f.appendChild(el("span",null,FEAT_LABEL[k]));
+        bar(f,clamp(50+S.model.w[j]*22,0,100),S.model.w[j]>=0?"":"green");
+        f.appendChild(el("span",null,S.model.w[j].toFixed(2)));c3.appendChild(f)});
+    }else c3.appendChild(el("p","mut","学習した重みの内訳表示はPro版の機能です。"));
+  }else c3.appendChild(el("p","mut","捨てる・残すの判断が5件たまると学習が始まります（現在 "+S.items.filter(i=>["keep","letgo","done"].includes(i.status)).length+"件）。スワイプ判定が近道です。"));
+  v.appendChild(c3);
+}
+/* ---------- シミュレーション ---------- */
+function simulate(n){
+  const act=S.items.filter(i=>i.status!=="done");
+  const top=act.map(it=>({it,j:judge(it)})).sort((a,b)=>b.j.score-a.j.score).slice(0,n);
+  const rest=act.filter(i=>!top.some(t=>t.it.id===i.id));
+  const before=minimalistScore(S.items);
+  const afterItems=S.items.map(i=>top.some(t=>t.it.id===i.id)?Object.assign({},i,{status:"done"}):i);
+  const after=minimalistScore(afterItems);
+  return{top,before,after,
+    spaceL:top.reduce((a,t)=>a+(t.it.volumeL||0),0),
+    resaleSum:top.reduce((a,t)=>a+resale(t.it),0),
+    cleanMin:Math.round(top.reduce((a,t)=>a+(t.it.volumeL||0),0)*.6),
+    restCount:rest.length};
+}
+function viewSim(v){
+  if(!S.items.length)return emptyHint(v);
+  const act=S.items.filter(i=>i.status!=="done");
+  const c=el("section","card");c.appendChild(el("h2",null,"捨てた後のシミュレーション"));
+  c.appendChild(el("p","mut","AIスコア上位を手放したら、暮らしがどう変わるかを試算します。"));
+  const row=el("div","factor");row.style.gridTemplateColumns="150px 1fr 70px";
+  row.appendChild(el("span",null,"手放す件数"));
+  const range=el("input");range.type="range";range.min=1;range.max=Math.max(1,act.length);range.value=Math.min(simN,act.length);
+  const num=el("span",null,range.value+"件");
+  range.oninput=()=>{simN=+range.value;num.textContent=simN+"件";renderSimBody(body)};
+  row.appendChild(range);row.appendChild(num);c.appendChild(row);
+  const body=el("div");c.appendChild(body);v.appendChild(c);
+  function renderSimBody(parent){
+    parent.textContent="";const s=simulate(simN);
+    const g=el("div","grid");
+    stat(g,s.before.score+" → "+s.after.score,"ミニマリスト度");
+    stat(g,s.spaceL+"L","空く空間（衣装ケース約"+(s.spaceL/40).toFixed(1)+"個分）");
+    stat(g,yen(s.resaleSum),"売った場合の目安合計");
+    stat(g,"月"+s.cleanMin+"分","掃除・管理の手間の削減目安");
+    stat(g,s.restCount+"件","手放した後の持ち物");
+    parent.appendChild(g);
+    const t=el("table");const hr=el("tr");["手放す候補","スコア","手放し方","目安"].forEach(h=>hr.appendChild(el("th",null,h)));t.appendChild(hr);
+    s.top.forEach(({it,j})=>{const tr=el("tr");
+      tr.appendChild(el("td",null,it.name));tr.appendChild(el("td",null,j.score+"点"));
+      tr.appendChild(el("td",null,route(it)[0]));tr.appendChild(el("td",null,yen(resale(it))));t.appendChild(tr)});
+    parent.appendChild(t);
+    if(pro){
+      const b=el("button","sub","このシナリオを保存して比較");b.onclick=()=>{
+        S.scenarios.push({name:simN+"件手放し（"+today()+"）",n:simN,score:s.after.score,spaceL:s.spaceL,resale:s.resaleSum});
+        save();render()};parent.appendChild(b);
+    }
+  }
+  renderSimBody(body);
+  if(S.scenarios.length){
+    const c2=el("section","card");c2.appendChild(el("h2",null,"保存したシナリオ比較（Pro）"));
+    const t=el("table");const hr=el("tr");["シナリオ","件数","ミニマリスト度","空く空間","目安合計"].forEach(h=>hr.appendChild(el("th",null,h)));t.appendChild(hr);
+    S.scenarios.forEach(s=>{const tr=el("tr");[s.name,s.n+"件",s.score,s.spaceL+"L",yen(s.resale)].forEach(x=>tr.appendChild(el("td",null,x)));t.appendChild(tr)});
+    c2.appendChild(t);v.appendChild(c2);
+  }
+  const c3=el("section","card");c3.appendChild(el("h2",null,"目標設定"));
+  const f=el("div","form");
+  const target=field(f,"目標の持ち物件数",textIn(S.goal.targetItems,"number"));
+  c3.appendChild(f);
+  const b=el("button","act","目標を保存");b.onclick=()=>{S.goal.targetItems=Math.max(1,+target.value||100);snapshot();save();render()};c3.appendChild(b);
+  v.appendChild(c3);
+}
+/* ---------- 習慣・30日プラン ---------- */
+function makePlan(days){
+  const act=S.items.filter(i=>i.status!=="done").map(it=>({it,j:judge(it)})).sort((a,b)=>b.j.score-a.j.score);
+  const tasks=[];
+  const themes=["玄関まわり","クローゼット","キッチンの引き出し1つ","本棚1段","洗面台の下","デスクの上","押し入れ・収納","冷蔵庫の中","バッグの中身","書類・紙類"];
+  for(let d=0;d<days;d++){
+    const cand=act[d];
+    tasks.push({id:uid(),day:d+1,done:false,
+      label:cand?("AI候補「"+cand.it.name+"」（"+cand.j.score+"点）を"+route(cand.it)[0]+"方向で決着させる")
+                :(themes[d%themes.length]+"を15分だけ見直して、1つ手放す")});
+  }
+  return{days,created:today(),tasks};
+}
+function viewHabit(v){
+  const c=el("section","card");c.appendChild(el("h2",null,"捨て活の習慣トラッキング"));
+  const g=el("div","grid");
+  stat(g,streak()+"日","連続記録（ストリーク）");
+  stat(g,Object.values(S.habits).reduce((a,n)=>a+n,0)+"件","手放し判断の累計");
+  stat(g,S.items.filter(i=>i.status==="done").length+"件","手放し完了");
+  c.appendChild(g);
+  c.appendChild(el("h3",null,"直近70日"));
+  const heat=el("div","heat");
+  for(let i=69;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);
+    const n=S.habits[d.toISOString().slice(0,10)]||0;
+    const cell=el("i",n>=3?"l3":n===2?"l2":n===1?"l1":"");cell.title=d.toISOString().slice(0,10)+": "+n+"件";heat.appendChild(cell)}
+  c.appendChild(heat);
+  c.appendChild(el("p","mut","1日1つで十分です。手放すと決める・完了するたびに記録されます。"));
+  v.appendChild(c);
+  const c2=el("section","card");c2.appendChild(el("h2",null,(pro?"90日":"30日")+"プラン"));
+  if(!S.plan||(pro&&S.plan.days<90)){
+    c2.appendChild(el("p","mut","AIスコア上位から順に、1日1つの決着タスクを並べたプランを作ります。"));
+    const b=el("button","act orange",(pro?"90日":"30日")+"プランを作る");
+    b.onclick=()=>{S.plan=makePlan(pro?90:30);save();render()};c2.appendChild(b);
+  }
+  if(S.plan){
+    const doneN=S.plan.tasks.filter(t=>t.done).length;
+    c2.appendChild(el("p",null,"進捗 "+doneN+" / "+S.plan.tasks.length+"（開始 "+S.plan.created+"）"));
+    bar(c2,doneN/S.plan.tasks.length*100,"green");
+    S.plan.tasks.forEach(t=>{
+      const row=el("div","factor");row.style.gridTemplateColumns="34px 64px 1fr";
+      const cb=el("input");cb.type="checkbox";cb.checked=t.done;
+      cb.onchange=()=>{t.done=cb.checked;if(cb.checked)S.habits[today()]=(S.habits[today()]||0)+1;save();render()};
+      row.appendChild(cb);row.appendChild(el("span",null,"Day "+t.day));
+      const label=el("span",null,t.label);if(t.done)label.style.textDecoration="line-through";row.appendChild(label);
+      c2.appendChild(row);
+    });
+    const b=el("button","sub","プランを作り直す");b.onclick=()=>{S.plan=makePlan(pro?90:30);save();render()};c2.appendChild(b);
+  }
+  v.appendChild(c2);
+}
+/* ---------- データ・Pro ---------- */
+const PUB_JWK={"kty":"EC","x":"C7QrdGnxsftUz0nBEiJDZZvDQ4jwamMsL8kl9ESrWeg","y":"l7sL5Bs9Zru3wS4i9J4LI5M6rkze6kA_V9wk52OoeyM","crv":"P-256"};
+function b64urlToBytes(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";
+  const bin=atob(s),out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}
+async function verifyLicense(key){
+  try{
+    const parts=key.trim().split(".");if(parts.length!==3||parts[0]!=="SN")return false;
+    const pub=await crypto.subtle.importKey("jwk",PUB_JWK,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+    const payload=JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[1])));
+    if(payload.app!=="suteru-nokosu")return false;
+    return await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},pub,b64urlToBytes(parts[2]),
+      new TextEncoder().encode(parts[1]));
+  }catch(e){return false}
+}
+function download(name,content,type){
+  const a=el("a");a.href=URL.createObjectURL(new Blob([content],{type:type||"application/json"}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+async function encryptedExport(){
+  const pw=prompt("暗号化バックアップのパスワードを入力してください（忘れると復元できません）");
+  if(!pw)return;
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt"]);
+  const enc=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(S)));
+  const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+  download("suteru-nokosu-backup.enc.json",JSON.stringify({app:"suteru-nokosu",enc:1,salt:b64(salt),iv:b64(iv),data:b64(enc)}));
+}
+async function encryptedImport(obj){
+  const pw=prompt("バックアップのパスワードを入力してください");if(!pw)return;
+  const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes(obj.salt),iterations:150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const dec=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(obj.iv)},key,bytes(obj.data));
+  return JSON.parse(new TextDecoder().decode(dec));
+}
+function viewData(v){
+  const c=el("section","card");c.appendChild(el("h2",null,"データ"));
+  c.appendChild(el("p","mut","データはこのブラウザ内（localStorage）のみに保存されます。機種変更の前にJSON書き出しでバックアップしてください。"));
+  const exp=el("button","act","JSON書き出し");exp.onclick=()=>download("suteru-nokosu-"+today()+".json",JSON.stringify(S,null,2));c.appendChild(exp);
+  const impIn=el("input");impIn.type="file";impIn.accept=".json,application/json";impIn.style.display="none";
+  impIn.onchange=async()=>{const file=impIn.files[0];if(!file)return;
+    try{let obj=JSON.parse(await file.text());
+      if(obj.enc){if(!pro){alert("暗号化バックアップの読み込みはPro版の機能です。");return}obj=await encryptedImport(obj)}
+      if(!Array.isArray(obj.items))throw new Error("形式が違います");
+      if(!confirm("現在のデータを上書きして読み込みますか？"))return;
+      S=Object.assign({items:[],profile:null,customWeights:null,model:null,history:[],habits:{},goal:{targetItems:100},plan:null,scenarios:[]},obj);
+      trainModel();save();render();
+    }catch(e){alert("読み込めませんでした。パスワードまたはファイルを確認してください。")}};
+  c.appendChild(impIn);
+  const imp=el("button","sub","JSON読み込み");imp.onclick=()=>impIn.click();c.appendChild(imp);
+  if(pro){
+    const csv=el("button","sub","CSV出力（Pro）");csv.onclick=()=>{
+      const rows=[["名前","カテゴリ","場所","AIスコア","判定","状態","手放し方","目安金額","最後に使った日","月使用回数","思い入れ","体積L"]];
+      S.items.forEach(it=>{const j=judge(it);rows.push([it.name,it.cat,it.room,j.score,j.verdict,it.status,route(it)[0],resale(it),it.lastUsed,it.freq,it.sentiment,it.volumeL])});
+      download("suteru-nokosu.csv","\uFEFF"+rows.map(r=>r.map(x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"').join(",")).join("\r\n"),"text/csv");
+    };c.appendChild(csv);
+    const enc=el("button","sub","暗号化バックアップ（Pro）");enc.onclick=encryptedExport;c.appendChild(enc);
+    const pr=el("button","sub","印刷レポート（Pro）");pr.onclick=()=>window.print();c.appendChild(pr);
+  }
+  v.appendChild(c);
+
+  const c2=el("section","card");c2.appendChild(el("h2",null,"Pro版（買い切り1,200円予定・準備中）"));
+  if(pro)c2.appendChild(el("p",null,"Pro版が有効です。ありがとうございます。"));
+  else{
+    const ul=el("ul");
+    ["持ち物 無制限登録（無料版は50件まで）","CSV出力と印刷レポート","AES-GCM暗号化バックアップ（パスワード付き）",
+     "判定の重みの手動調整（スライダー）","学習した重みの内訳表示","シナリオ保存・比較","90日プラン"]
+      .forEach(t=>ul.appendChild(el("li",null,t)));
+    c2.appendChild(ul);
+    c2.appendChild(el("p","mut","決済の準備中です。販売開始までは無料版のままお使いください。ライセンスキーをお持ちの方は下から有効化できます。"));
+  }
+  const keyIn=field(c2,"ライセンスキー",textIn(""));
+  const act2=el("button","act vio","Pro版を有効化");
+  act2.onclick=async()=>{if(await verifyLicense(keyIn.value)){pro=true;localStorage.setItem(PKEY,"1");alert("Pro版を有効化しました。");render()}
+    else alert("ライセンスキーが正しくありません。")};
+  c2.appendChild(act2);v.appendChild(c2);
+
+  if(pro){
+    const c3=el("section","card");c3.appendChild(el("h2",null,"判定の重みを手動調整（Pro）"));
+    c3.appendChild(el("p","mut","スライダーを動かすと、その場で全判定に反映されます。"));
+    const w=S.customWeights||Object.assign({},weights());
+    FEAT_KEYS.forEach(k=>{
+      const row=el("div","factor");row.style.gridTemplateColumns="150px 1fr 50px";
+      row.appendChild(el("span",null,FEAT_LABEL[k]));
+      const r=el("input");r.type="range";r.min=0;r.max=40;r.value=Math.round(w[k]);
+      const num=el("span",null,r.value);
+      r.oninput=()=>{w[k]=+r.value;num.textContent=r.value;S.customWeights=w;save()};
+      row.appendChild(r);row.appendChild(num);c3.appendChild(row);
+    });
+    const reset=el("button","sub","診断ベースの重みに戻す");
+    reset.onclick=()=>{S.customWeights=null;save();render()};c3.appendChild(reset);
+    v.appendChild(c3);
+  }else{
+    const c3=el("section","card lock");c3.appendChild(el("h2",null,"Pro版の機能"));
+    c3.appendChild(el("p","mut","重みの手動調整・学習の内訳・CSV・暗号化バックアップ・シナリオ比較・90日プランはPro版で使えます。"));
+    v.appendChild(c3);
+  }
+}
+function render(){
+  renderTabs();const v=$("view");v.textContent="";
+  ({dash:viewDash,judge:viewJudge,swipe:viewSwipe,items:viewItems,diag:viewDiag,sim:viewSim,habit:viewHabit,data:viewData}[tab]||viewDash)(v);
+}
+trainModel();snapshot();save();render();
+</script>
+</body>
+</html>
